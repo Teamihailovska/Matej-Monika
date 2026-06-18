@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matej & Monika Wedding</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+  --cream: #f1e6d8;
+  --blush: #d4b89d;
+  --rose: #5c4332;
+  --deep: #241912;
+  --gold: #a8865d;
+  --soft: #eadbc9;
+  --white: #faf6f1;
+}
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--cream);
+  color: var(--deep);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.date-line {
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #4b3528;
+  font-weight: 500;
+  margin-bottom: 60px;
+  margin-top: -120px;
+}
+
+.tagline {
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #4b3528;
+  font-weight: 400;
+}
+
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: #4b3528;
+  font-weight: 500;
+}
+
+.upload-zone p {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: #3d2b20;
+  font-weight: 400;
+  margin-bottom: 6px;
+}
+
+.upload-zone small {
+  font-size: 0.75rem;
+  color: #7a614e;
+  letter-spacing: 0.08em;
+}
+
+.progress-text {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: #4b3528;
+  font-weight: 500;
+}
+
+.gallery-count {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: #4b3528;
+  font-weight: 500;
+}
+
+.empty-state p {
+  color: #7a614e;
+}
+
+.empty-state small {
+  color: #5c4332;
+}
+
+.footer-names {
+  color: #caa57b;
+}
+
+footer p {
+  color: #d8c4b2;
+  opacity: 0.9;
+}  .petal { position: fixed; width: 6px; height: 10px; background: var(--blush); border-radius: 50% 50% 50% 0; opacity: 0; animation: fall linear infinite; pointer-events: none; z-index: 0; }
+  @keyframes fall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 0.6; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+  .petal:nth-child(1)  { left: 8%;  animation-duration: 9s;  animation-delay: 0s; }
+  .petal:nth-child(2)  { left: 20%; animation-duration: 12s; animation-delay: 2s; background:#d4b09a; }
+  .petal:nth-child(3)  { left: 35%; animation-duration: 8s;  animation-delay: 4s; }
+  .petal:nth-child(4)  { left: 55%; animation-duration: 11s; animation-delay: 1s; background:#e0c4b0; }
+  .petal:nth-child(5)  { left: 70%; animation-duration: 10s; animation-delay: 3s; }
+  .petal:nth-child(6)  { left: 85%; animation-duration: 7s;  animation-delay: 5s; }
+  .petal:nth-child(7)  { left: 45%; animation-duration: 13s; animation-delay: 6s; background:#cca882; }
+  .petal:nth-child(8)  { left: 62%; animation-duration: 9s;  animation-delay: 7s; }
+  .petal:nth-child(9)  { left: 15%; animation-duration: 11s; animation-delay: 8s; }
+  .petal:nth-child(10) { left: 90%; animation-duration: 8s;  animation-delay: 2.5s; background:#d4b09a; }
+  .hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px 60px;
+  text-align: center;
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    #efe1d1 0%,
+    #f4ebe1 40%,
+    #f8f4ef 100%
+  );
+}
+  .names { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic; font-size: clamp(3.5rem, 12vw, 7rem); line-height: 0.95; color: var(--deep); opacity: 0; animation: fadeUp 1.2s ease forwards 0.6s; text-shadow: 0 2px 15px rgba(0,0,0,0.08);}
+  .names span { display: block; }
+  .names .amp { font-size: 0.6em; color: var(--gold); display: inline-block; font-style: normal; line-height: 1.4; }
+  .divider { display: flex; align-items: center; gap: 16px; margin: 32px auto; width: 200px; opacity: 0; animation: fadeUp 1s ease forwards 1s; }
+  .divider::before { content:''; flex:1; height:1px; background: linear-gradient(to right, transparent, var(--gold)); }
+  .divider::after  { content:''; flex:1; height:1px; background: linear-gradient(to left, transparent, var(--gold)); }
+  .divider-icon { color: var(--gold); }
+  .upload-section { background: var(--soft); padding: 70px 20px; display: flex; flex-direction: column; align-items: center; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic; font-size: clamp(2rem, 6vw, 3rem); color: var(--deep); margin-bottom: 40px; text-align: center; }
+  .upload-zone { width: 100%; max-width: 480px; border: 1.5px dashed var(--blush); padding: 48px 24px; text-align: center; cursor: pointer; transition: all 0.3s ease; background: var(--white); position: relative; }
+  .upload-zone:hover, .upload-zone.drag-over { border-color: var(--gold); background: #fdf9f5; transform: translateY(-2px); }
+  .upload-zone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .upload-icon { font-size: 2.5rem; margin-bottom: 16px; }
+  .progress-wrap { width: 100%; max-width: 480px; margin-top: 20px; display: none; }
+  .progress-bar-bg { height: 2px; background: var(--blush); width: 100%; }
+  .progress-bar { height: 2px; background: var(--gold); width: 0%; transition: width 0.3s ease; }
+  .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--deep); color: var(--cream); padding: 14px 28px; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; transition: transform 0.4s ease; z-index: 999; white-space: nowrap; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .gallery-section { padding: 70px 20px; background: #f4e8da; display: flex; flex-direction: column; align-items: center; }
+  .gallery-grid { width: 100%; max-width: 1000px; columns: 3; column-gap: 12px; }
+  @media (max-width: 600px) { .gallery-grid { columns: 2; } }
+  .photo-card { break-inside: avoid; margin-bottom: 12px; position: relative; overflow: hidden; background: var(--soft); cursor: pointer; animation: popIn 0.5s ease forwards; }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+  .photo-card img { width: 100%; display: block; transition: transform 0.4s ease; }
+  .photo-card:hover img { transform: scale(1.04); }
+  .like-always { position: absolute; bottom: 8px; right: 8px; background: rgba(255,255,255,0.85); border: none; border-radius: 20px; padding: 5px 12px; display: flex; align-items: center; gap: 4px; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 0.8rem; color: var(--deep); transition: all 0.2s ease; backdrop-filter: blur(4px); font-weight: 300; }
+  .like-always:hover { background: rgba(255,255,255,1); transform: scale(1.05); }
+  .like-always.liked { color: #e05577; }
+  .like-always .heart { transition: transform 0.2s ease; display: inline-block; }
+  .like-always.liked .heart { transform: scale(1.3); }
+  .empty-state { text-align: center; padding: 60px 20px; width: 100%; break-inside: avoid; column-span: all; }
+  .lightbox { position: fixed; inset: 0; background: rgba(44,32,24,0.96); z-index: 500; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 90vw; max-height: 85vh; object-fit: contain; }
+  .lightbox-close { position: absolute; top: 20px; right: 24px; color: var(--cream); font-size: 1.5rem; cursor: pointer; background: none; border: none; font-family: 'Jost', sans-serif; opacity: 0.7; transition: opacity 0.2s; }
+  .lightbox-close:hover { opacity: 1; }
+  footer { background: var(--deep); padding: 48px 20px; text-align: center; color: var(--blush); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .spinner { width: 32px; height: 32px; border: 2px solid var(--blush); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 40px auto; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="petal"></div><div class="petal"></div><div class="petal"></div>
+<div class="petal"></div><div class="petal"></div><div class="petal"></div>
+<div class="petal"></div><div class="petal"></div><div class="petal"></div>
+<div class="petal"></div>
+
+<section class="hero">
+  <p class="date-line">Share the love & memories · 2026</p>
+  <div class="names">
+    <span>Matej</span>
+    <span class="amp">&</span>
+    <span>Monika</span>
+  </div>
+  <div class="divider"><span class="divider-icon">✦</span></div>
+  <p class="tagline">Upload your photos from our special day</p>
+</section>
+
+<section class="upload-section">
+  <p class="section-label reveal">Share with us</p>
+  <h2 class="section-title reveal">Add your photos</h2>
+  <div class="upload-zone reveal" id="uploadZone">
+    <input type="file" id="fileInput" accept="image/*" multiple>
+    <div class="upload-icon">📷</div>
+    <p>Tap to choose photos</p>
+    <p>or drag & drop here</p>
+    <small>JPG, PNG, HEIC · Multiple files allowed</small>
+  </div>
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-bar-bg"><div class="progress-bar" id="progressBar"></div></div>
+    <p class="progress-text" id="progressText">Uploading...</p>
+  </div>
+</section>
+
+<section class="gallery-section">
+  <p class="section-label reveal" id="galleryLabel">All memories</p>
+  <h2 class="section-title reveal" id="galleryTitle">The Album</h2>
+  <p class="gallery-count reveal" id="photoCount"></p>
+  <div id="loadingSpinner" class="spinner"></div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<footer>
+  <p class="footer-names">Matej & Monika</p>
+  <p>Thank you for being part of our day</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<script>
+  const CLOUD_NAME    = 'drphbqkpd';
+  const UPLOAD_PRESET = 'mknsepmv';
+  const TAG           = 'wedding2025';
+
+  // ── Full-gallery access ───────────────────────────────
+  // Change this secret code to whatever you like. Anyone who opens the page
+  // with ?key=YOUR_CODE in the URL once will be remembered on that device
+  // and will see every photo. Everyone else only ever sees their own uploads.
+  // const ACCESS_KEY = 'mm-2026-secret';
+
+  // (function checkAccessKey() {
+  //   const params = new URLSearchParams(window.location.search);
+  //   const key = params.get('key');
+  //   if (key && key === ACCESS_KEY) {
+  //     localStorage.setItem('wFullAccess', '1');
+  //     // clean the URL so the key doesn't stay visible/sharable by accident
+  //     params.delete('key');
+  //     const newUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '');
+  //     window.history.replaceState({}, '', newUrl);
+  //   }
+  // })();
+
+  // const hasFullAccess = localStorage.getItem('wFullAccess') === '1';
+  const hasFullAccess = localStorage.getItem('admin') === '1';
+
+  // Likes stored locally
+  function getLikes()        { try { return JSON.parse(localStorage.getItem('wl')  || '{}'); } catch { return {}; } }
+  function getLikeCounts()   { try { return JSON.parse(localStorage.getItem('wlc') || '{}'); } catch { return {}; } }
+  function saveLikes(o)      { localStorage.setItem('wl',  JSON.stringify(o)); }
+  function saveLikeCounts(o) { localStorage.setItem('wlc', JSON.stringify(o)); }
+
+  // ── Upload ───────────────────────────────────────────
+  const fileInput    = document.getElementById('fileInput');
+  const uploadZone   = document.getElementById('uploadZone');
+  const progressWrap = document.getElementById('progressWrap');
+  const progressBar  = document.getElementById('progressBar');
+  const progressTxt  = document.getElementById('progressText');
+
+  uploadZone.addEventListener('dragover',  e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+  uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+  uploadZone.addEventListener('drop', e => {
+    e.preventDefault();
+    uploadZone.classList.remove('drag-over');
+    handleFiles(Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/')));
+  });
+  fileInput.addEventListener('change', () => { handleFiles(Array.from(fileInput.files)); fileInput.value = ''; });
+
+  async function handleFiles(files) {
+    if (!files.length) return;
+    progressWrap.style.display = 'block';
+    let done = 0;
+    for (const file of files) {
+      progressTxt.textContent = `Uploading ${done + 1} of ${files.length}...`;
+      progressBar.style.width = (done / files.length * 100) + '%';
+      const result = await uploadFile(file);
+      // Save public_id locally so we can show it immediately
+      saveLocalPhoto(result.public_id, result.secure_url);
+      done++;
+      progressBar.style.width = (done / files.length * 100) + '%';
+    }
+    progressTxt.textContent = 'Done! ✦';
+    showToast('Photos uploaded ✦');
+    setTimeout(() => { progressWrap.style.display = 'none'; }, 2000);
+    loadGallery();
+  }
+
+  function uploadFile(file) {
+    return new Promise((resolve, reject) => {
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('upload_preset', UPLOAD_PRESET);
+      fd.append('tags', TAG);
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`);
+      xhr.onload  = () => resolve(JSON.parse(xhr.responseText));
+      xhr.onerror = reject;
+      xhr.send(fd);
+    });
+  }
+
+  // Save uploaded photos locally so gallery works without Admin API
+  function saveLocalPhoto(publicId, url) {
+    const photos = getLocalPhotos();
+    // avoid duplicates
+    if (!photos.find(p => p.id === publicId)) {
+      photos.unshift({ id: publicId, url: url, ts: Date.now() });
+      localStorage.setItem('wphotos', JSON.stringify(photos));
+    }
+  }
+
+  function getLocalPhotos() {
+    try { return JSON.parse(localStorage.getItem('wphotos') || '[]'); } catch { return []; }
+  }
+
+  // ── Gallery ──────────────────────────────────────────
+  async function loadGallery() {
+    const grid     = document.getElementById('galleryGrid');
+    const spinner  = document.getElementById('loadingSpinner');
+    const countEl  = document.getElementById('photoCount');
+    const labelEl  = document.getElementById('galleryLabel');
+    const titleEl  = document.getElementById('galleryTitle');
+    spinner.style.display = 'block';
+
+    const local = getLocalPhotos();
+    let resources = [];
+
+    if (hasFullAccess) {
+      // Unlocked: try Cloudinary tag-based listing (works if "Resource list" is enabled)
+      labelEl.textContent = 'All memories';
+      titleEl.textContent = 'The Album';
+      try {
+        const res  = await fetch(`https://res.cloudinary.com/${CLOUD_NAME}/image/list/${TAG}.json`);
+        const data = await res.json();
+        resources  = (data.resources || []).map(r => ({
+          id:  r.public_id,
+          url: `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/w_600,q_auto,f_auto/${r.public_id}`,
+          full:`https://res.cloudinary.com/${CLOUD_NAME}/image/upload/q_auto,f_auto/${r.public_id}`,
+          ts:  new Date(r.created_at).getTime()
+        }));
+      } catch(e) {}
+
+      // Merge with locally stored photos (guests who just uploaded on this device)
+      for (const lp of local) {
+        if (!resources.find(r => r.id === lp.id)) {
+          resources.unshift({
+            id:   lp.id,
+            url:  `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/w_600,q_auto,f_auto/${lp.id}`,
+            full: `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/q_auto,f_auto/${lp.id}`,
+            ts:   lp.ts
+          });
+        }
+      }
+    } else {
+      // Locked: only this device's own uploads, no Cloudinary listing call at all
+      labelEl.textContent = 'Your uploads';
+      titleEl.textContent = 'Your Photos';
+      resources = local.map(lp => ({
+        id:   lp.id,
+        url:  `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/w_600,q_auto,f_auto/${lp.id}`,
+        full: `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/q_auto,f_auto/${lp.id}`,
+        ts:   lp.ts
+      }));
+    }
+
+    // Sort newest first
+    resources.sort((a,b) => b.ts - a.ts);
+
+    spinner.style.display = 'none';
+
+    if (!resources.length) {
+      countEl.textContent = '';
+      grid.innerHTML = hasFullAccess
+        ? `<div class="empty-state"><p>No photos yet</p><small>Be the first to share a memory ✦</small></div>`
+        : `<div class="empty-state"><p>You haven't uploaded yet</p><small>Add a photo above to see it here ✦</small></div>`;
+      return;
+    }
+
+    countEl.textContent = hasFullAccess
+      ? `${resources.length} photo${resources.length !== 1 ? 's' : ''} shared`
+      : `${resources.length} photo${resources.length !== 1 ? 's' : ''} from you`;
+    const likes      = getLikes();
+    const likeCounts = getLikeCounts();
+
+    grid.innerHTML = resources.map(r => {
+      const liked  = likes[r.id] || false;
+      const lcount = likeCounts[r.id] || 0;
+      return `
+        <div class="photo-card" data-pid="${r.id}" data-url="${r.full}">
+          <img src="${r.url}" alt="Wedding photo" loading="lazy">
+          <button class="like-always ${liked ? 'liked' : ''}" onclick="toggleLike(event,'${r.id}')">
+            <span class="heart">${liked ? '♥' : '♡'}</span>
+            <span class="lc">${lcount > 0 ? lcount : ''}</span>
+          </button>
+        </div>`;
+    }).join('');
+
+    grid.querySelectorAll('.photo-card').forEach(card => {
+      card.addEventListener('click', e => {
+        if (e.target.closest('button')) return;
+        openLightbox(card.dataset.url);
+      });
+    });
+  }
+
+  // ── Likes ────────────────────────────────────────────
+  function toggleLike(e, pid) {
+    e.stopPropagation();
+    const likes      = getLikes();
+    const likeCounts = getLikeCounts();
+    const wasLiked   = likes[pid] || false;
+    likes[pid]       = !wasLiked;
+    likeCounts[pid]  = Math.max(0, (likeCounts[pid] || 0) + (wasLiked ? -1 : 1));
+    saveLikes(likes);
+    saveLikeCounts(likeCounts);
+    const card  = document.querySelector(`[data-pid="${pid}"]`);
+    if (!card) return;
+    const btn   = card.querySelector('.like-always');
+    const heart = btn.querySelector('.heart');
+    const lc    = btn.querySelector('.lc');
+    btn.classList.toggle('liked', likes[pid]);
+    heart.textContent = likes[pid] ? '♥' : '♡';
+    lc.textContent    = likeCounts[pid] > 0 ? likeCounts[pid] : '';
+  }
+
+  // ── Lightbox ─────────────────────────────────────────
+  const lightbox      = document.getElementById('lightbox');
+  const lightboxImg   = document.getElementById('lightboxImg');
+  const lightboxClose = document.getElementById('lightboxClose');
+  function openLightbox(url) { lightboxImg.src = url; lightbox.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeLightbox()   { lightbox.classList.remove('open'); document.body.style.overflow = ''; lightboxImg.src = ''; }
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  // ── Toast ─────────────────────────────────────────────
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // ── Scroll reveal ─────────────────────────────────────
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // ── Init ──────────────────────────────────────────────
+  loadGallery();
+  setInterval(loadGallery, 30000);
+</script>
+</body>
+</html>
